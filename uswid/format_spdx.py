@@ -479,7 +479,7 @@ class uSwidFormatSpdx(uSwidFormatBase):
 
     def _save_3_0(self, container: uSwidContainer) -> bytes:
         root: Dict[str, Any] = {}
-        root["@context"] = "https://spdx.org/rdf/3.0.1/spdx-context.jsonld"
+        root["@context"] = ["https://spdx.org/rdf/3.0.1/spdx-context.jsonld"]
 
         # @graph nodes
         nodes: List[Dict[str, Any]] = []
@@ -488,6 +488,8 @@ class uSwidFormatSpdx(uSwidFormatBase):
         creation_info: Dict[str, Any] = {
             "type": "CreationInfo",
             "@id": "_:creationinfo",
+            "spdxId": "_:creationinfo",
+            "creationInfo": "_:creationinfo",
             "createdBy": ["Tool: uSWID"],
             "specVersion": "3.0.1",
             "created": datetime.now().strftime("%FT%TZ"),
