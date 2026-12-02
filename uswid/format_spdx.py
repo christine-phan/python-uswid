@@ -504,9 +504,9 @@ class uSwidFormatSpdx(uSwidFormatBase):
                         creation_info["createdBy"].append(anyuri)
                         # simultaneously create agent nodes
                         # at minimum, the type, spdxId, and creationInfo properties are required
-                        # there are "Person", "Organization", etc types, but we cannot determine programmatically
+                        # there are "Person" and "Organization" types for creator agents, but we cannot determine programmatically
                         agent: Dict[str, Any] = {
-                            "type": "Agent",
+                            "type": "Organization", # default to Organization
                             "spdxId": anyuri,
                             "name": entity.name,
                             "creationInfo": "_:creationinfo"
